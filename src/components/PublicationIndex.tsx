@@ -13,7 +13,7 @@ export type IndexEntry = {
 
 export default function PublicationIndex({ entries, label, categories }: {
   entries: IndexEntry[];
-  label: string;
+  label: "projects" | "notes";
   categories?: string[];
 }) {
   const [query, setQuery] = useState("");
@@ -27,7 +27,7 @@ export default function PublicationIndex({ entries, label, categories }: {
   return (
     <section className="archive" aria-label={label}>
       <div className="archive-tools">
-        <span className="eyebrow" role="status">{filtered.length} {label}</span>
+        <span className="eyebrow" role="status">{filtered.length} {filtered.length === 1 ? label.slice(0, -1) : label}</span>
         <div className="archive-inputs">
           {categories && (
             <select value={category} onChange={(event) => setCategory(event.target.value)} aria-label="Project format">
