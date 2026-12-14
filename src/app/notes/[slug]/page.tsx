@@ -2,6 +2,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import WorkflowTrace from "@/components/WorkflowTrace";
+import { workflows } from "@/lib/workflows";
 import { NOTES, findNote } from "@/lib/notes";
 
 export function generateStaticParams() {
@@ -30,6 +32,8 @@ export default async function NoteDetailPage({
   const { slug } = await params;
   const note = findNote(slug);
   if (!note) return notFound();
+  const relatedSlug = note.related?.href.match(/^\/work\/([^/]+)$/)?.[1];
+  const workflow = relatedSlug ? workflows[relatedSlug] : undefined;
 
   return (
     <article className="page">
@@ -44,6 +48,8 @@ export default async function NoteDetailPage({
         </h1>
 
         <p className="lede">{note.oneLine}</p>
+
+        {workflow && <WorkflowTrace workflow={workflow} />}
 
         <div className="scan" aria-label="Quick scan">
           <p>

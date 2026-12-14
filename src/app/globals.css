@@ -723,3 +723,89 @@ footer .folio { border-top: 1px solid var(--ink); padding-top: 18px; }
 @media (max-width: 700px) {
   .header-inner { align-items: flex-start; gap: 12px; }
 }
+
+/* Instrument plates share the type, ink and rules of the project pages. */
+.trace, .figure-plot {
+  --signal: var(--mark);
+  margin: clamp(24px, 4vw, 44px) 0;
+  padding: clamp(16px, 3vw, 28px);
+  border-block: 1px solid var(--ink-hair);
+  background: var(--paper-2);
+}
+.trace figcaption, .figure-plot figcaption {
+  font: 450 clamp(19px, 2vw, 26px)/1.2 var(--font-display);
+  letter-spacing: -.025em;
+}
+.instrument-head, .plot-controls, .freight-measure > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.transport, .trace-stop, .trace-detail span, .plot-controls label, .plot-row, .plot-scale, .freight-measure small {
+  font: 500 12px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.transport, .trace-stop {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+.transport { border: 1px solid var(--ink-hair); padding: 5px 10px; min-width: 78px; min-height: 32px; }
+.transport span { color: var(--signal); margin-right: 6px; }
+.transport:hover { border-color: var(--signal); }
+.trace-track { display: grid; position: relative; margin: 22px 0 14px; }
+.trace-rail { position: absolute; top: 11px; height: 2px; background: var(--ink-hair); }
+.trace-rail i { display: block; height: 100%; background: var(--signal); }
+.trace-stop { position: relative; display: grid; justify-items: center; gap: 7px; padding: 5px 0 6px; }
+.trace-stop[aria-pressed="true"] { color: var(--signal); font-weight: 700; }
+.station { width: 14px; height: 14px; border: 1px solid var(--ink-faint); background: var(--paper-2); border-radius: 50%; }
+.trace-stop[aria-pressed="true"] .station { background: var(--signal); border: 3px solid var(--paper-2); outline: 1px solid var(--signal); }
+.trace-detail { margin: 0; display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 16px; font-size: 15px; line-height: 1.5; min-height: 3em; }
+.trace-detail span { white-space: nowrap; color: var(--signal); }
+.front-page .cover + .trace { margin-top: 0; border-top: 0; }
+.front-page .trace { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8%; align-items: center; }
+.front-page .trace-track { margin: 8px 0; }
+.front-page .trace-detail { min-height: 3em; grid-column: 1 / -1; max-width: 84ch; }
+.plot-controls { margin: 22px 0; }
+.plot-controls label b { margin-left: 8px; color: var(--signal); }
+.plot-controls input { accent-color: var(--signal); width: min(46%, 14rem); }
+.plot-row, .plot-scale { display: grid; grid-template-columns: 9ch 1fr 5ch; gap: 10px; align-items: center; }
+.plot-row { margin-top: 10px; }
+.plot-row b { text-align: right; font-variant-numeric: tabular-nums; }
+.bar-bed { height: 14px; position: relative; background: var(--ink-hair); }
+.bar-bed > i:first-child { display: block; height: 100%; background: var(--signal); }
+.plot-controls + .plot-row .bar-bed > i:first-child { background: var(--ink); }
+.plot-scale { display: flex; justify-content: space-between; margin: 6px calc(5ch + 10px) 0 calc(9ch + 10px); color: var(--ink-soft); font-size: 12px; }
+.figure-plot > p { font-size: 14px; line-height: 1.5; margin: 18px 0 0; }
+.freight-measure { margin-top: 22px; }
+.freight-measure .bar-bed { margin: 7px 0; }
+.freight-measure b { font-variant-numeric: tabular-nums; }
+.freight-measure small { color: var(--ink-soft); }
+.target-tick { position: absolute; top: -4px; bottom: -4px; left: 75%; border-left: 2px dashed var(--ink); }
+.print-panel { position: relative; overflow: hidden; background-image: none; }
+.project-glyph { position: absolute; right: 6%; top: 18%; width: 28%; height: 48%; opacity: .78; }
+.wiring { stroke: currentColor; stroke-width: 1.6; }
+.wiring circle { fill: currentColor; }
+.radio-wave { display: flex; align-items: center; justify-content: space-between; gap: 2px; }
+.radio-wave i { flex: 1; max-height: 100%; background: currentColor; }
+.time-bars { display: flex; flex-direction: column; justify-content: center; gap: 9px; }
+.time-bars i { display: block; width: 100%; height: 7px; background: currentColor; transform-origin: left; }
+.time-bars i + i { width: 5.556%; }
+.print-figure, .print-caption { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .trace-rail i, .bar-bed > i:first-child { transition: width .38s ease-out; }
+  .selection:is(:hover,:focus-visible) .radio-wave i { animation: radio-level .65s ease-in-out 3 alternate; }
+  .selection:is(:hover,:focus-visible) .wiring path { stroke-dasharray: 180; animation: trace-wire 1.1s ease-out both; }
+  .selection:is(:hover,:focus-visible) .time-bars i { animation: measure-in .55s ease-out both; }
+  @keyframes radio-level { from { transform: scaleY(.4); } to { transform: scaleY(1); } }
+  @keyframes trace-wire { from { stroke-dashoffset: 180; } to { stroke-dashoffset: 0; } }
+  @keyframes measure-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+@media (max-width: 760px) {
+  .front-page .trace { display: block; }
+  .front-page .trace-track { margin: 18px 0 12px; }
+  .trace-stop { font-size: 11px; }
+  .trace-detail { gap: 9px; }
+  .project-glyph { max-width: 114px; }
+}

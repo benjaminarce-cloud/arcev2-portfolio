@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJECT_BRIEFS, findProjectBrief } from "@/lib/project-briefs";
+import FinancePlot from "@/components/FinancePlot";
+import FreightPlot from "@/components/FreightPlot";
+import WorkflowTrace from "@/components/WorkflowTrace";
+import { workflows } from "@/lib/workflows";
 import { WORK, findWork } from "@/lib/work";
 
 export function generateStaticParams() {
@@ -44,6 +48,7 @@ export default async function WorkDetailPage({
           <p className="kicker">{brief.status}</p>
           <h1 className="page-title">{brief.title}</h1>
           <p className="lede">{brief.summary}</p>
+          {workflows[slug] && <WorkflowTrace workflow={workflows[slug]} />}
           <div className="prose">
             <p>{brief.detail}</p>
             {brief.sections.map((section) => (
@@ -89,6 +94,10 @@ export default async function WorkDetailPage({
         >
           {project.oneLine}
         </p>
+
+        {workflows[slug] && <WorkflowTrace workflow={workflows[slug]} />}
+        {slug === "autonomous-finance-pipeline" && <FinancePlot />}
+        {slug === "latam-freight-rate-audit" && <FreightPlot />}
 
         <div className="scan" aria-label="Quick scan">
           <p>

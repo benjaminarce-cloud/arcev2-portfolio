@@ -1,5 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import ProjectGlyph from "@/components/ProjectGlyph";
+import WorkflowTrace from "@/components/WorkflowTrace";
+import { workflows } from "@/lib/workflows";
 import SiteList from "@/components/SiteList";
 import { LIVE_SITES } from "@/lib/sites";
 import { NOTES } from "@/lib/notes";
@@ -48,6 +51,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+        <WorkflowTrace workflow={workflows["southbound-eta-automation"]} />
 
         <section className="edition-section">
           <div className="section-heading">
@@ -58,6 +62,7 @@ export default function HomePage() {
             {selections.map((item) => (
               <Link className="selection" key={item.slug} href={`/work/${item.slug}`}>
                 <div className={`print-panel ${item.color}`}>
+                  <ProjectGlyph slug={item.slug} />
                   <span className="print-figure">{item.figure}</span>
                   <span className="print-caption">{item.caption}</span>
                 </div>
