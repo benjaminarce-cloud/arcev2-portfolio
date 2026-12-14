@@ -34,6 +34,7 @@ export default async function NoteDetailPage({
   return (
     <article className="page">
       <div className="container-read">
+        <Link className="reading-back" href="/notes">← Field notes</Link>
         <p className="kicker">
           {note.date} &nbsp;·&nbsp; {note.tags.join(" · ")}
         </p>

@@ -67,11 +67,12 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <header className="site-header">
           <div className="container">
             <div className="header-inner">
               <Link href="/" className="brand">
-                Benjamin Arce
+                <span className="brand-mark" aria-hidden="true">a</span>Benjamin Arce
               </Link>
 
               <nav className="nav" aria-label="Primary">
@@ -113,7 +114,7 @@ export default function RootLayout({
           </div>
         </header>
 
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
 
         <footer>
           <div className="container">

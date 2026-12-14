@@ -40,6 +40,7 @@ export default async function WorkDetailPage({
     return (
       <article className="page">
         <div className="container-read">
+          <Link className="reading-back" href="/work">← Work</Link>
           <p className="kicker">{brief.status}</p>
           <h1 className="page-title">{brief.title}</h1>
           <p className="lede">{brief.summary}</p>
@@ -55,6 +56,7 @@ export default async function WorkDetailPage({
   return (
     <article className="page">
       <div className="container-read">
+        <Link className="reading-back" href="/work">← Work</Link>
         <p className="kicker">
           {project.date} &nbsp;·&nbsp; {project.tags.join(" · ")}
         </p>

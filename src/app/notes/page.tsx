@@ -1,39 +1,25 @@
-// src/app/notes/page.tsx
 import type { Metadata } from "next";
-import Link from "next/link";
+import PublicationIndex from "@/components/PublicationIndex";
 import { NOTES } from "@/lib/notes";
 
 export const metadata: Metadata = {
   title: "Notes",
-  description:
-    "Engineering logs: what shipped, what broke, and what changed because of it.",
+  description: "Field notes on building and debugging systems for freight, finance and the web.",
 };
+
+const entries = NOTES.map((note) => ({
+  href: `/notes/${note.slug}`, title: note.title, summary: note.desc ?? note.oneLine,
+  category: note.tags[0], meta: note.date,
+}));
 
 export default function NotesPage() {
   return (
-    <div className="page">
-      <div className="container">
-        <h1 className="page-title">Notes</h1>
-
-        <p className="lede">
-          Working logs rather than essays. What shipped, what broke, and what
-          changed because of it.
-        </p>
-
-        <div className="list" aria-label="Notes">
-          {NOTES.map((n) => (
-            <Link key={n.slug} href={`/notes/${n.slug}`} className="row">
-              <div className="row-main">
-                <h2 className="row-title" data-title={n.title}>
-                  <span>{n.title}</span>
-                </h2>
-                <p className="row-desc">{n.desc ?? n.oneLine}</p>
-              </div>
-              <span className="row-meta">{n.date}</span>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </div>
+    <div className="page"><div className="container">
+      <header className="index-intro">
+        <h1 className="home-title">Field <em>notes.</em></h1>
+        <p>A workbook forgets yesterday. A truck visits the shop twice. These are the questions that sent me back to the data, and what I found there.</p>
+      </header>
+      <PublicationIndex entries={entries} label="notes" />
+    </div></div>
   );
 }
