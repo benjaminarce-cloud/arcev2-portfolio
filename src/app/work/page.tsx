@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteList from "@/components/SiteList";
 import { SITES } from "@/lib/sites";
+import { PROJECT_BRIEFS } from "@/lib/project-briefs";
 import { WORK } from "@/lib/work";
 
 export const metadata: Metadata = {
@@ -18,10 +19,26 @@ export default function WorkPage() {
         <h1 className="page-title">Work</h1>
 
         <p className="lede">
-          Systems, analysis, and automation, mostly for freight, finance, and
-          supply chain teams. Each one has a page with what it is, what it cost
-          to learn, and what I&rsquo;d do differently.
+          Projects in freight operations, finance and software, from planning
+          studies to production systems.
         </p>
+
+        <section style={{ marginTop: "var(--space-block)" }}>
+          <h2 className="kicker">Project briefs</h2>
+          <div className="list" aria-label="Project briefs">
+            {PROJECT_BRIEFS.map((brief) => (
+              <Link key={brief.slug} href={`/work/${brief.slug}`} className="row">
+                <div className="row-main">
+                  <h3 className="row-title" data-title={brief.title}>
+                    <span>{brief.title}</span>
+                  </h3>
+                  <p className="row-desc">{brief.summary}</p>
+                </div>
+                <span className="row-meta">{brief.status}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         <section style={{ marginTop: "var(--space-block)" }}>
           <h2 className="kicker">Engineering</h2>

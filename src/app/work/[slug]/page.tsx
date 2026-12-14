@@ -2,10 +2,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PROJECT_BRIEFS, findProjectBrief } from "@/lib/project-briefs";
 import { WORK, findWork } from "@/lib/work";
 
 export function generateStaticParams() {
-  return WORK.map((p) => ({ slug: p.slug }));
+  return [...PROJECT_BRIEFS, ...WORK].map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -15,7 +16,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = findWork(slug);
-  if (!project) return {};
+  if (!project) {
+    const brief = findProjectBrief(slug);
+    return brief ? { title: brief.title, description: brief.summary } : {};
+  }
   return {
     title: project.title,
     description: project.subtitle,
@@ -29,7 +33,24 @@ export default async function WorkDetailPage({
 }) {
   const { slug } = await params;
   const project = findWork(slug);
-  if (!project) return notFound();
+  if (!project) {
+    const brief = findProjectBrief(slug);
+    if (!brief) return notFound();
+
+    return (
+      <article className="page">
+        <div className="container-read">
+          <p className="kicker">{brief.status}</p>
+          <h1 className="page-title">{brief.title}</h1>
+          <p className="lede">{brief.summary}</p>
+          <div className="prose"><p>{brief.detail}</p></div>
+          <div className="folio">
+            <Link href="/work" className="pill">← All work</Link>
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article className="page">

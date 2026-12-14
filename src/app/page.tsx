@@ -2,10 +2,24 @@
 import Link from "next/link";
 import SiteList from "@/components/SiteList";
 import { LIVE_SITES } from "@/lib/sites";
+import { PROJECT_BRIEFS } from "@/lib/project-briefs";
 import { WORK } from "@/lib/work";
 import { NOTES } from "@/lib/notes";
 
-const selected = WORK.slice(0, 4);
+const selected = [
+  ...PROJECT_BRIEFS.slice(0, 1).map((project) => ({
+    slug: project.slug,
+    title: project.title,
+    summary: project.summary,
+    meta: project.status,
+  })),
+  ...WORK.slice(0, 3).map((project) => ({
+    slug: project.slug,
+    title: project.title,
+    summary: project.desc ?? project.subtitle,
+    meta: project.date,
+  })),
+];
 const latestNote = NOTES[0];
 
 export default function HomePage() {
@@ -49,9 +63,9 @@ export default function HomePage() {
                   <h3 className="row-title" data-title={item.title}>
                     <span>{item.title}</span>
                   </h3>
-                  <p className="row-desc">{item.desc ?? item.subtitle}</p>
+                  <p className="row-desc">{item.summary}</p>
                 </div>
-                <span className="row-meta">{item.date}</span>
+                <span className="row-meta">{item.meta}</span>
               </Link>
             ))}
           </div>

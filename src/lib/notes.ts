@@ -20,6 +20,66 @@ export type Note = {
 
 export const NOTES: Note[] = [
   {
+    slug: "refreshing-the-southbound-eta-workbook",
+    title: "What an ETA workbook has to remember",
+    date: "Dec 2026",
+    tags: ["dispatch", "Excel", "automation"],
+    oneLine: "A dispatcher can reopen a workbook to see the latest ETA. Answering what changed since the last shift takes a snapshot.",
+    quickScan: {
+      context: "Southbound planning already used an Excel workbook with formulas that other cells depended on.",
+      breakage: "Each refresh overwrote the previous state. A blank movement status also left the feed with a row that needed review.",
+      takeaway: "Preserve the existing formulas, record each snapshot and flag the rows a planner needs to inspect.",
+    },
+    sections: [{
+      heading: "The handoff between shifts",
+      body: [
+        "McLeod supplied the movements and Samsara supplied hours of service. Before the feed could update a planning row, the tractor identifiers, dates and time zones had to agree across the two sources.",
+        "The workbook test kept rows with blank statuses and raised warnings. Snapshot logging preserved what dispatch had seen on the previous refresh, so a planner could trace a change after the fact. The tested workflow and cutover guide were the handoff for deployment.",
+      ],
+    }],
+    related: { label: "ETA Automation for Southbound Planning", href: "/work/southbound-eta-automation" },
+  },
+  {
+    slug: "reading-repeat-repair-records",
+    title: "When the same truck comes back to the shop",
+    date: "Dec 2026",
+    tags: ["maintenance", "fleet reliability"],
+    oneLine: "Grouping repairs by truck and component changes the question from “How much did we spend?” to “Which repair keeps coming back?”",
+    quickScan: {
+      context: "Fleet maintenance records included corrective work and roadside calls.",
+      breakage: "A spend total hides whether separate work orders describe the same recurring fault.",
+      takeaway: "Use repeat repairs to select units for inspection, then measure recurrence after the intervention.",
+    },
+    sections: [{
+      heading: "From work orders to a pilot",
+      body: [
+        "Matching a component to the same unit across work orders exposed repeat failures. A roadside call can also be a repeat repair, so adding the two spending categories would count some events twice.",
+        "That analysis led to an air-leak pilot plan in Mexicali. A second repair within the review window would trigger a full diagnostic. The plan identifies which units to inspect. A follow-up on those units would establish whether the intervention changed the repair pattern.",
+      ],
+    }],
+    related: { label: "Mexicali Air Leak Reduction Pilot", href: "/work/mexicali-air-leak-pilot" },
+  },
+  {
+    slug: "matching-driver-hours-to-dispatch",
+    title: "Who was driving when the violation happened?",
+    date: "Dec 2026",
+    tags: ["hours of service", "dispatch"],
+    oneLine: "Explaining an hours-of-service violation requires the assignment in effect on the day of the trip.",
+    quickScan: {
+      context: "A fleet’s violation count prompted a closer look at dispatch scheduling.",
+      breakage: "The available planning records did not support the initial explanation that tight schedules caused the pattern.",
+      takeaway: "Keep dated driver-to-vehicle assignments so a trip can be matched to the right driver and plan.",
+    },
+    sections: [{
+      heading: "Checking the scheduling hypothesis",
+      body: [
+        "A violation record identifies an event. To test whether dispatch timing contributed, the analysis also needed the plan for that trip and the hours available to the driver at the time.",
+        "Looking up the vehicle’s current driver can attach an old trip to the wrong person. The review identified assignment history as a requirement for the next analysis and left the cause open.",
+      ],
+    }],
+    related: { label: "Hours of Service and Driver Performance", href: "/work/hours-of-service-analysis" },
+  },
+  {
     slug: "film-portfolio-build-quick-overview",
     desc: "Next.js 15 + Cloudinary video portfolio: what shipped, what broke, and the patterns that stuck.",
     title: "Film Portfolio Build",
