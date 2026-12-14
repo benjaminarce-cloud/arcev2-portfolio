@@ -659,16 +659,14 @@ a.row:focus-visible .row-meta {
 .front-intro .home-title, .index-intro .home-title { font-size: clamp(50px, 6.8vw, 100px); line-height: .99; letter-spacing: -.055em; }
 .front-intro p, .index-intro p { font-size: clamp(16px, 1.35vw, 20px); line-height: 1.52; max-width: 48ch; margin: 0; }
 .home-title em, .index-intro h1 span { color: var(--mark); }
-.cover { display: grid; grid-template-columns: 1.18fr 1fr; background: #1e3b32; color: #faf5df; overflow: hidden; border-radius: 4px; }
-.cover-art { position: relative; min-height: clamp(330px, 31vw, 450px); background: #bbccb2; }
-.cover-art img { display: block; position: absolute; height: 100%; width: 100%; object-fit: cover; }
-.cover-story { padding: clamp(28px, 3.8vw, 62px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.cover { display: grid; grid-template-columns: 1.18fr 1fr; align-items: center; gap: clamp(20px, 4vw, 60px); padding: clamp(24px, 3.8vw, 56px); background: #1e3b32; color: #faf5df; overflow: hidden; border-radius: 4px; }
+.cover-story { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .eyebrow, .print-caption, .archive-meta small, .reading-back { font: 500 11px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .065em; text-transform: uppercase; }
 .eyebrow { margin: 0; }
 .cover .eyebrow { color: #e1edc9; }
 .cover .eyebrow span { color: #ffb694; padding: 0 .3em; }
 .cover h2, .section-heading h2, .selection h3, .notebook-list h3, .archive-row h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.035em; line-height: 1.07; margin: 0; }
-.cover h2 { font-size: clamp(38px, 4.3vw, 68px); margin: 22px 0 14px; max-width: 14ch; text-wrap: balance; }
+.cover h2 { font-size: clamp(38px, 4.3vw, 68px); margin: 14px 0 0; max-width: 18ch; text-wrap: balance; }
 .cover-story > p:not(.eyebrow) { max-width: 39ch; font-size: clamp(15px, 1.22vw, 18px); line-height: 1.56; margin: 0; }
 .cover-links { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: clamp(24px, 2.5vw, 40px); }
 .cover-button { display: inline-flex; align-items: center; gap: 14px; padding: 9px 16px; background: #f9f4e5; color: #1e3b32; border-radius: 2px; font-weight: 600; font-size: 14px; }
@@ -709,7 +707,6 @@ footer .folio { border-top: 1px solid var(--ink); padding-top: 18px; }
 @media (max-width: 760px) {
   .front-intro, .index-intro, .cover { grid-template-columns: 1fr; }
   .front-intro, .index-intro { gap: 16px; }
-  .cover-art { min-height: 0; aspect-ratio: 1.65; }
   .selection-grid { grid-template-columns: 1fr; gap: 30px; }
   .print-panel { aspect-ratio: 3.5; }
   .selection .eyebrow { margin-top: 12px; }

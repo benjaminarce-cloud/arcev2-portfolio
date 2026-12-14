@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import ProjectGlyph from "@/components/ProjectGlyph";
 import WorkflowTrace from "@/components/WorkflowTrace";
@@ -38,12 +37,11 @@ export default function HomePage() {
         </header>
 
         <section className="cover" aria-labelledby="cover-title">
-          <div className="cover-art">
-            <Image src="/images/paper-highway.webp" alt="A semi-truck follows an orange highway across the folds of a paper map." width={960} height={640} sizes="(max-width: 760px) 100vw, 54vw" preload />
-          </div>
-          <div className="cover-story">
+          <div>
             <p className="eyebrow">Dispatch planning <span>/</span> Field note</p>
             <h2 id="cover-title"><Link href="/notes/refreshing-the-southbound-eta-workbook">Where did yesterday’s ETA go?</Link></h2>
+          </div>
+          <div className="cover-story">
             <p>The truck moved. The workbook refreshed. Yesterday’s estimate vanished. Here’s how we gave a planning sheet a memory.</p>
             <div className="cover-links">
               <Link className="cover-button" href="/notes/refreshing-the-southbound-eta-workbook">Read the note <span aria-hidden="true">↗</span></Link>
