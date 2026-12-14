@@ -44,7 +44,15 @@ export default async function WorkDetailPage({
           <p className="kicker">{brief.status}</p>
           <h1 className="page-title">{brief.title}</h1>
           <p className="lede">{brief.summary}</p>
-          <div className="prose"><p>{brief.detail}</p></div>
+          <div className="prose">
+            <p>{brief.detail}</p>
+            {brief.sections.map((section) => (
+              <section key={section.heading}>
+                <h2>{section.heading}</h2>
+                <p>{section.body}</p>
+              </section>
+            ))}
+          </div>
           <div className="folio">
             <Link href="/work" className="pill">← All work</Link>
           </div>
